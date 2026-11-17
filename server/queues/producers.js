@@ -56,7 +56,7 @@ export async function enqueueCertificateJob(data) {
   }
 
   const job = await queue.add('anchor-certificate', data, {
-    jobId: `anchor:${data.certDbId}`, // Idempotency — prevents duplicate jobs for same cert
+    jobId: `anchor-${data.certDbId}`, // Idempotency — prevents duplicate jobs for same cert
   });
 
   logger.info(`[QUEUE] Enqueued anchoring job ${job.id} for certificate ${data.certDbId}`);
