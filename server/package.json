@@ -8,8 +8,8 @@
     "node": ">=18.x"
   },
   "scripts": {
-    "start": "node scripts/init-db.js && node scripts/apply-hardening-migration.js && node index.js",
-    "dev": "node --watch index.js",
+    "start": "node scripts/init-db.js && node scripts/apply-hardening-migration.js && node scripts/academic-passport-migration.js && node index.js",
+    "dev": "node scripts/academic-passport-migration.js && node --watch index.js",
     "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest",
     "lint": "eslint . --max-warnings 0",
     "build": "cd ../client && npm install && npm run build"

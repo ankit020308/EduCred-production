@@ -197,6 +197,16 @@ async function main() {
 
   // ── 3. Backend server ───────────────────────────────────────────────────────
   log.step('Booting Backend API...');
+  execSync(`${NODE} ./scripts/init-db.js`, {
+    cwd: SRV_DIR,
+    env: { ...process.env, PATH: `${path.dirname(NODE)}:${process.env.PATH}` },
+    stdio: 'inherit',
+  });
+  execSync(`${NODE} ./scripts/academic-passport-migration.js`, {
+    cwd: SRV_DIR,
+    env: { ...process.env, PATH: `${path.dirname(NODE)}:${process.env.PATH}` },
+    stdio: 'inherit',
+  });
   const serverBin = path.join(SRV_DIR, 'node_modules', '.bin', 'nodemon');
   const serverScript = path.join(SRV_DIR, 'index.js');
   const useNodemon = fs.existsSync(serverBin);

@@ -86,3 +86,25 @@ export const csvUpload = multer({
         }
     },
 });
+
+export const academicEvidenceUpload = multer({
+    storage,
+    limits: { fileSize: 10 * 1024 * 1024, files: 1 },
+    fileFilter: (req, file, cb) => {
+        if (file.mimetype !== 'application/pdf' || !file.originalname.toLowerCase().endsWith('.pdf')) {
+            cb(new Error('Academic evidence must be a PDF file.'));
+            return;
+        }
+        cb(null, true);
+    },
+});
+
+export const receiveAcademicEvidence = (req, res, next) => {
+    academicEvidenceUpload.single('evidence')(req, res, (error) => {
+        if (!error) return next();
+        const status = error.code === 'LIMIT_FILE_SIZE' ? 413 : 400;
+        return res.status(status).json({
+            error: status === 413 ? 'PDF evidence exceeds the 10 MB limit.' : 'Academic evidence must be one PDF file.',
+        });
+    });
+};
