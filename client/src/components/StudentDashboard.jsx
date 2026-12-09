@@ -234,8 +234,11 @@ export default function StudentDashboard() {
             Welcome, <span className="text-[#ea2804]">{user?.name?.split(' ')[0] || 'User'}.</span>
           </h1>
           <p className="text-white/40 text-[10px] font-bold uppercase tracking-widest max-w-md leading-relaxed">
-            Your academic records are verified and securely stored within our enterprise network.
+            Review issued certificates or add credentials to your Academic Passport. Evidence and institutional acceptance are assessed separately.
           </p>
+          <button onClick={() => navigate('/academic-passport')} className="inline-flex items-center gap-2 rounded-xl bg-[#ea2804] px-5 py-3 text-[10px] font-black uppercase tracking-widest text-white">
+            <GraduationCap size={15} /> Open Academic Passport
+          </button>
         </motion.div>
 
         {/* Stats */}

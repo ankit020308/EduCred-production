@@ -31,6 +31,8 @@ const VerifyOTP = lazy(() => import('./pages/VerifyOTP'));
 const Profile = lazy(() => import('./pages/Profile'));
 const DigilockerCallback = lazy(() => import('./pages/DigilockerCallback'));
 const ApiKeys = lazy(() => import('./pages/ApiKeys'));
+const AcademicPassport = lazy(() => import('./pages/AcademicPassport'));
+const UniversityAcademicReview = lazy(() => import('./pages/UniversityAcademicReview'));
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 
@@ -173,6 +175,8 @@ const NavigationWrapper = () => {
 
               <Route path="/university-node" element={<ProtectedRoute roles={['university']}><ErrorBoundary><Admin /></ErrorBoundary></ProtectedRoute>} />
               <Route path="/student-portal" element={<ProtectedRoute roles={['student']}><ErrorBoundary><StudentDashboard /></ErrorBoundary></ProtectedRoute>} />
+              <Route path="/academic-passport" element={<ProtectedRoute roles={['student']}><ErrorBoundary><AcademicPassport /></ErrorBoundary></ProtectedRoute>} />
+              <Route path="/university-node/academic-passport" element={<ProtectedRoute roles={['university']}><ErrorBoundary><UniversityAcademicReview /></ErrorBoundary></ProtectedRoute>} />
               <Route path="/student/dashboard/digilocker/callback" element={<ProtectedRoute roles={['student']}><ErrorBoundary><DigilockerCallback /></ErrorBoundary></ProtectedRoute>} />
               <Route path="/profile" element={<ProtectedRoute roles={['student', 'university', 'admin', 'super_admin']}><ErrorBoundary><Profile /></ErrorBoundary></ProtectedRoute>} />
               <Route path="/api-keys" element={<ProtectedRoute roles={['university', 'verifier']}><ErrorBoundary><ApiKeys /></ErrorBoundary></ProtectedRoute>} />

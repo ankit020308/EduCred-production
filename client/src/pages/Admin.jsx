@@ -322,6 +322,11 @@ function AdminDashboard() {
             </span>
           </div>
           <div className="flex items-center gap-5">
+            {uniStatus === 'APPROVED' && (
+              <button onClick={() => navigate('/university-node/academic-passport')} className="rounded-lg border border-[#e0e0e0] px-3 py-2 text-[9px] font-black uppercase tracking-widest text-[#646464] hover:border-[#ea2804] hover:text-[#ea2804]">
+                Passport review queue
+              </button>
+            )}
             <span className="hidden sm:flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-[#646464]">
               <div className="w-6 h-6 bg-[#ea2804]/10 border border-[#ea2804]/20 rounded-full flex items-center justify-center text-[#ea2804] font-black text-[9px]">
                 {user?.name?.charAt(0) || 'I'}

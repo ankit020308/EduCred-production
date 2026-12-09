@@ -12,6 +12,7 @@ import VerificationLog from './VerificationLog.js';
 import OtpRecord from './OtpRecord.js';
 import Subscription from './Subscription.js';
 import ApiKey from './ApiKey.js';
+import AcademicCredential from './AcademicCredential.js';
 
 // ─── Associations ─────────────────────────────────────────────────────────────
 
@@ -65,4 +66,5 @@ export {
     OtpRecord,
     Subscription,
     ApiKey,
+    AcademicCredential,
 };

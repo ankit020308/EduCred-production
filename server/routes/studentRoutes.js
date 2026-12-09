@@ -9,6 +9,11 @@ import {
   disconnectDigilocker 
 } from '../controllers/studentController.js';
 import { protect, requireRole } from '../middleware/authMiddleware.js';
+import { receiveAcademicEvidence, validateUploadedFileMagicBytes } from '../middleware/uploadMiddleware.js';
+import {
+  listStudentCredentials,
+  submitStudentCredential,
+} from '../controllers/academicCredentialController.js';
 
 const router = express.Router();
 
@@ -24,5 +29,13 @@ router.get('/digilocker/auth-url', getDigilockerAuthUrl);
 router.post('/digilocker/callback', digilockerCallback);
 router.get('/digilocker/documents', getDigilockerDocuments);
 router.delete('/digilocker/disconnect', disconnectDigilocker);
+
+router.get('/academic-passport', listStudentCredentials);
+router.post(
+  '/academic-passport',
+  receiveAcademicEvidence,
+  validateUploadedFileMagicBytes(new Set(['application/pdf'])),
+  submitStudentCredential
+);
 
 export default router;

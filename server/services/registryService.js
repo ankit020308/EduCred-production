@@ -17,6 +17,7 @@ const COLLECTION_MODEL_MAP = {
   otpRecords: Models.OtpRecord,
   apiKeys: Models.ApiKey,
   subscriptions: Models.Subscription,
+  academicCredentials: Models.AcademicCredential,
 };
 
 class RegistryService {
